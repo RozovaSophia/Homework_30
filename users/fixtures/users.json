@@ -1,0 +1,56 @@
+[
+    {
+        "model": "users.user",
+        "pk": 1,
+        "fields": {
+            "password": "pbkdf2_sha256$600000$1234567890$password_hash",
+            "last_login": null,
+            "is_superuser": false,
+            "first_name": "",
+            "last_name": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-02-17T10:00:00Z",
+            "email": "ivan@example.com",
+            "phone": "+79991234567",
+            "city": "Москва",
+            "avatar": ""
+        }
+    },
+    {
+        "model": "users.user",
+        "pk": 2,
+        "fields": {
+            "password": "pbkdf2_sha256$600000$1234567890$password_hash",
+            "last_login": null,
+            "is_superuser": false,
+            "first_name": "",
+            "last_name": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-02-17T10:00:00Z",
+            "email": "petr@example.com",
+            "phone": "+79992345678",
+            "city": "Санкт-Петербург",
+            "avatar": ""
+        }
+    },
+    {
+        "model": "users.user",
+        "pk": 3,
+        "fields": {
+            "password": "pbkdf2_sha256$600000$1234567890$password_hash",
+            "last_login": null,
+            "is_superuser": false,
+            "first_name": "",
+            "last_name": "",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2026-02-17T10:00:00Z",
+            "email": "elena@example.com",
+            "phone": "+79993456789",
+            "city": "Казань",
+            "avatar": ""
+        }
+    }
+]
