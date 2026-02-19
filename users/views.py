@@ -1,15 +1,19 @@
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import viewsets, filters
-from rest_framework.permissions import IsAuthenticated
-from .models import Payment
-from .serializers import PaymentSerializer
+from rest_framework import viewsets, generics, permissions, status, filters
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from .models import Payment, User
+from .serializers import (
+    PaymentSerializer, UserSerializer,
+    UserRegistrationSerializer, UserProfileSerializer
+)
 
 
 class PaymentViewSet(viewsets.ModelViewSet):
     """ViewSet для работы с платежами с фильтрацией"""
     queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [permissions.IsAuthenticated]
 
     filter_backends = [
         DjangoFilterBackend,
@@ -26,18 +30,61 @@ class PaymentViewSet(viewsets.ModelViewSet):
     }
 
     ordering_fields = ['payment_date', 'amount', 'user']
-    ordering = ['-payment_date']  # сортировка по умолчанию
+    ordering = ['-payment_date']
 
     def get_queryset(self):
-        """Дополнительная фильтрация по курсу или уроку"""
-        queryset = super().get_queryset()
+        """Пользователи видят только свои платежи"""
+        user = self.request.user
 
-        course_id = self.request.query_params.get('course')
-        if course_id:
-            queryset = queryset.filter(paid_course_id=course_id)
+        if user.is_staff:
+            return super().get_queryset()
 
-        lesson_id = self.request.query_params.get('lesson')
-        if lesson_id:
-            queryset = queryset.filter(paid_lesson_id=lesson_id)
+        return Payment.objects.filter(user=user)
 
-        return queryset
+    def perform_create(self, serializer):
+        """При создании платежа автоматически присваиваем пользователя"""
+        serializer.save(user=self.request.user)
+
+
+class UserRegistrationView(generics.CreateAPIView):
+    """Регистрация нового пользователя"""
+    queryset = User.objects.all()
+    serializer_class = UserRegistrationSerializer
+    permission_classes = [permissions.AllowAny]  # Доступно всем
+
+
+class UserProfileView(generics.RetrieveUpdateAPIView):
+    """Просмотр и редактирование профиля пользователя"""
+    serializer_class = UserProfileSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_object(self):
+        return self.request.user
+
+
+class UserListView(generics.ListAPIView):
+    """Список пользователей (только для админов)"""
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAdminUser]
+
+
+class UserDetailView(generics.RetrieveAPIView):
+    """Детальная информация о пользователе (только для админов)"""
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAdminUser]
+
+
+class UserUpdateView(generics.UpdateAPIView):
+    """Обновление пользователя (только для админов)"""
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAdminUser]
+
+
+class UserDeleteView(generics.DestroyAPIView):
+    """Удаление пользователя (только для админов)"""
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [permissions.IsAdminUser]
