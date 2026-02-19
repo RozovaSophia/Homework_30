@@ -20,6 +20,7 @@ class Course(models.Model):
     class Meta:
         verbose_name = 'Курс'
         verbose_name_plural = 'Курсы'
+        db_table = 'materials_course'
 
     def __str__(self):
         return self.title
@@ -45,6 +46,7 @@ class Lesson(models.Model):
     class Meta:
         verbose_name = 'Урок'
         verbose_name_plural = 'Уроки'
+        db_table = 'materials_lesson'
 
     def __str__(self):
         return f"{self.title} ({self.course.title})"

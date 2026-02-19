@@ -1,13 +1,14 @@
 from rest_framework import viewsets, generics, permissions
-from django.shortcuts import get_object_or_404
 from .models import Course, Lesson
 from .serializers import CourseSerializer, LessonSerializer
-from users.permissions import IsModerator, IsOwner  # Импортируем созданные permissions
+from .paginators import CoursePaginator, LessonPaginator
+from users.permissions import IsModerator, IsOwner
 
 
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
+    pagination_class = CoursePaginator
 
     def get_permissions(self):
         """Определяем права доступа для разных действий"""
@@ -15,7 +16,7 @@ class CourseViewSet(viewsets.ModelViewSet):
             permission_classes = [permissions.IsAuthenticated, ~IsModerator]
         elif self.action in ['update', 'partial_update']:
             permission_classes = [permissions.IsAuthenticated, IsModerator | IsOwner]
-        else:
+        else:  # list, retrieve
             permission_classes = [permissions.IsAuthenticated]
 
         return [permission() for permission in permission_classes]
@@ -37,6 +38,7 @@ class CourseViewSet(viewsets.ModelViewSet):
 class LessonListCreateView(generics.ListCreateAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
+    pagination_class = LessonPaginator
 
     def get_permissions(self):
         if self.request.method == 'POST':
@@ -47,11 +49,9 @@ class LessonListCreateView(generics.ListCreateAPIView):
         return super().get_permissions()
 
     def perform_create(self, serializer):
-        """При создании урока автоматически присваиваем владельца"""
         serializer.save(owner=self.request.user)
 
     def get_queryset(self):
-        """Фильтруем queryset в зависимости от прав"""
         user = self.request.user
 
         if user.groups.filter(name='moderators').exists():
@@ -75,7 +75,6 @@ class LessonRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
         return super().get_permissions()
 
     def get_queryset(self):
-        """Фильтруем queryset для детального просмотра"""
         user = self.request.user
 
         if user.groups.filter(name='moderators').exists():

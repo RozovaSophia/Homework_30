@@ -1,8 +1,12 @@
+from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets, generics, permissions, status, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from .models import Payment, User
+from rest_framework.views import APIView
+
+from materials.models import Course
+from .models import Payment, User, Subscription
 from .serializers import (
     PaymentSerializer, UserSerializer,
     UserRegistrationSerializer, UserProfileSerializer
@@ -50,7 +54,7 @@ class UserRegistrationView(generics.CreateAPIView):
     """Регистрация нового пользователя"""
     queryset = User.objects.all()
     serializer_class = UserRegistrationSerializer
-    permission_classes = [permissions.AllowAny]  # Доступно всем
+    permission_classes = [permissions.AllowAny]
 
 
 class UserProfileView(generics.RetrieveUpdateAPIView):
@@ -88,3 +92,34 @@ class UserDeleteView(generics.DestroyAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
     permission_classes = [permissions.IsAdminUser]
+
+
+class SubscriptionView(APIView):
+    """APIView для управления подпиской на курс"""
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        user = request.user
+        course_id = request.data.get('course_id')
+
+        if not course_id:
+            return Response(
+                {"error": "Не указан ID курса"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        course = get_object_or_404(Course, id=course_id)
+
+        subscription = Subscription.objects.filter(
+            user=user,
+            course=course
+        )
+
+        if subscription.exists():
+            subscription.delete()
+            message = 'Подписка удалена'
+        else:
+            Subscription.objects.create(user=user, course=course)
+            message = 'Подписка добавлена'
+
+        return Response({"message": message}, status=status.HTTP_200_OK)

@@ -2,7 +2,8 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from .views import (
     PaymentViewSet, UserRegistrationView, UserProfileView,
-    UserListView, UserDetailView, UserUpdateView, UserDeleteView
+    UserListView, UserDetailView, UserUpdateView, UserDeleteView,
+    SubscriptionView
 )
 
 router = DefaultRouter()
@@ -18,4 +19,6 @@ urlpatterns = [
     path('users/<int:pk>/', UserDetailView.as_view(), name='user-detail'),
     path('users/<int:pk>/update/', UserUpdateView.as_view(), name='user-update'),
     path('users/<int:pk>/delete/', UserDeleteView.as_view(), name='user-delete'),
+
+    path('subscriptions/', SubscriptionView.as_view(), name='subscription'),
 ]
