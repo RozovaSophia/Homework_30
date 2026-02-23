@@ -3,7 +3,8 @@ from rest_framework.routers import DefaultRouter
 from .views import (
     PaymentViewSet, UserRegistrationView, UserProfileView,
     UserListView, UserDetailView, UserUpdateView, UserDeleteView,
-    SubscriptionView
+    SubscriptionView, StripePaymentView, StripePaymentStatusView,
+    PaymentSuccessView, PaymentCancelView
 )
 
 router = DefaultRouter()
@@ -21,4 +22,7 @@ urlpatterns = [
     path('users/<int:pk>/delete/', UserDeleteView.as_view(), name='user-delete'),
 
     path('subscriptions/', SubscriptionView.as_view(), name='subscription'),
+
+    path('create-payment/', StripePaymentView.as_view(), name='create-payment'),
+    path('payment-status/', StripePaymentStatusView.as_view(), name='payment-status'),
 ]

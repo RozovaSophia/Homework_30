@@ -76,6 +76,17 @@ class User(AbstractBaseUser, PermissionsMixin):
 class Payment(models.Model):
     """Модель платежей"""
 
+    class PaymentStatus(models.TextChoices):
+        PENDING = 'pending', 'Ожидает оплаты'
+        PAID = 'paid', 'Оплачен'
+        FAILED = 'failed', 'Ошибка оплаты'
+        CANCELED = 'canceled', 'Отменен'
+
+    class PaymentMethod(models.TextChoices):
+        CASH = 'cash', 'Наличные'
+        TRANSFER = 'transfer', 'Перевод на счет'
+        CARD = 'card', 'Банковская карта (Stripe)'
+
     class PaymentMethod(models.TextChoices):
         CASH = 'cash', 'Наличные'
         TRANSFER = 'transfer', 'Перевод на счет'
@@ -116,6 +127,37 @@ class Payment(models.Model):
         choices=PaymentMethod.choices,
         default=PaymentMethod.TRANSFER,
         verbose_name='Способ оплаты'
+    )
+
+    stripe_product_id = models.CharField(
+        max_length=255,
+        verbose_name='ID продукта в Stripe',
+        blank=True,
+        null=True
+    )
+    stripe_price_id = models.CharField(
+        max_length=255,
+        verbose_name='ID цены в Stripe',
+        blank=True,
+        null=True
+    )
+    stripe_session_id = models.CharField(
+        max_length=255,
+        verbose_name='ID сессии в Stripe',
+        blank=True,
+        null=True
+    )
+    payment_link = models.URLField(
+        max_length=500,
+        verbose_name='Ссылка на оплату',
+        blank=True,
+        null=True
+    )
+    payment_status = models.CharField(
+        max_length=20,
+        choices=PaymentStatus.choices,
+        default=PaymentStatus.PENDING,
+        verbose_name='Статус оплаты'
     )
 
     class Meta:
