@@ -1,0 +1,35 @@
+[
+    {
+        "model": "materials.course",
+        "pk": 1,
+        "fields": {
+            "title": "Python-разработчик",
+            "description": "Полный курс по Python разработке. От основ до продвинутых тем.",
+            "preview": "",
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.course",
+        "pk": 2,
+        "fields": {
+            "title": "Django Framework",
+            "description": "Изучение Django с нуля. Создание веб-приложений.",
+            "preview": "",
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.course",
+        "pk": 3,
+        "fields": {
+            "title": "JavaScript для начинающих",
+            "description": "Основы JavaScript и создание интерактивных веб-страниц.",
+            "preview": "",
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    }
+]
