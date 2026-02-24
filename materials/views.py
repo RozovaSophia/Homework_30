@@ -4,6 +4,7 @@ from .serializers import CourseSerializer, LessonSerializer
 from .paginators import CoursePaginator, LessonPaginator
 from users.permissions import IsModerator, IsOwner
 from drf_spectacular.utils import extend_schema, extend_schema_view
+from .tasks import check_course_update_and_notify
 
 
 @extend_schema_view(
@@ -51,7 +52,7 @@ class CourseViewSet(viewsets.ModelViewSet):
             permission_classes = [permissions.IsAuthenticated, ~IsModerator]
         elif self.action in ['update', 'partial_update']:
             permission_classes = [permissions.IsAuthenticated, IsModerator | IsOwner]
-        else:  # list, retrieve
+        else:
             permission_classes = [permissions.IsAuthenticated]
 
         return [permission() for permission in permission_classes]
@@ -68,6 +69,11 @@ class CourseViewSet(viewsets.ModelViewSet):
             return Course.objects.all()
 
         return Course.objects.filter(owner=user)
+
+    def perform_update(self, serializer):
+        """При обновлении курса отправляем уведомления подписчикам"""
+        course = serializer.save()
+        check_course_update_and_notify.delay(course.id)
 
 
 @extend_schema_view(
