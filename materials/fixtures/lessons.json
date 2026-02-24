@@ -1,0 +1,93 @@
+[
+    {
+        "model": "materials.lesson",
+        "pk": 1,
+        "fields": {
+            "title": "Основы Python",
+            "description": "Переменные, типы данных, условные операторы",
+            "preview": "",
+            "video_url": "https://www.youtube.com/watch?v=python_basics",
+            "course": 1,
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.lesson",
+        "pk": 2,
+        "fields": {
+            "title": "Функции в Python",
+            "description": "Создание и использование функций, аргументы, возвращаемые значения",
+            "preview": "",
+            "video_url": "https://www.youtube.com/watch?v=python_functions",
+            "course": 1,
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.lesson",
+        "pk": 3,
+        "fields": {
+            "title": "Классы и ООП в Python",
+            "description": "Объектно-ориентированное программирование в Python",
+            "preview": "",
+            "video_url": "https://www.youtube.com/watch?v=python_oop",
+            "course": 1,
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.lesson",
+        "pk": 4,
+        "fields": {
+            "title": "Установка и настройка Django",
+            "description": "Создание первого проекта, настройка окружения",
+            "preview": "",
+            "video_url": "https://www.youtube.com/watch?v=django_setup",
+            "course": 2,
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.lesson",
+        "pk": 5,
+        "fields": {
+            "title": "Модели Django",
+            "description": "Работа с базами данных, создание моделей",
+            "preview": "",
+            "video_url": "https://www.youtube.com/watch?v=django_models",
+            "course": 2,
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.lesson",
+        "pk": 6,
+        "fields": {
+            "title": "Представления и шаблоны Django",
+            "description": "Создание представлений, работа с шаблонами",
+            "preview": "",
+            "video_url": "https://www.youtube.com/watch?v=django_views",
+            "course": 2,
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    },
+    {
+        "model": "materials.lesson",
+        "pk": 7,
+        "fields": {
+            "title": "Основы JavaScript",
+            "description": "Переменные, типы данных, функции",
+            "preview": "",
+            "video_url": "https://www.youtube.com/watch?v=js_basics",
+            "course": 3,
+            "created_at": "2026-02-17T10:00:00Z",
+            "updated_at": "2026-02-17T10:00:00Z"
+        }
+    }
+]
